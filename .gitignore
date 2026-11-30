@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# 本地依赖库（改用 pip install -r requirements.txt）
+backend/vendor/
+
+# WorkBuddy / IDE 内部文件
+.workbuddy/
+*.genie
+*.code-workspace
+
+# 二进制与大文件
+*.docx
+*.pdf
+*.zip
+*.png
+*.jpg
+
+# 日志与系统
+*.log
+Thumbs.db
+.DS_Store
