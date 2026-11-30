@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学到底 - 智慧教育平台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 顶部导航（前台共用） ============ -->
+<header class="topbar" id="topbar" style="display:none">
+  <div class="topbar-inner">
+    <div class="nav-left">
+      <div class="brand" data-nav="home">
+        <span class="brand-logo">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <rect x="2" y="4" width="28" height="24" rx="7" fill="#2F6BFF"/>
+            <path d="M9 12.5l7-4 7 4-7 4-7-4z" fill="#fff"/>
+            <path d="M12 14.8v4.2c0 1.2 3.2 2.2 4 2.2s4-1 4-2.2v-4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">学到底</span>
+      </div>
+      <nav class="main-menu" id="mainMenu">
+        <a class="menu-item active" id="navHome" data-nav="home">首页</a>
+        <a class="menu-item" id="navCourses" data-nav="courses">课程中心</a>
+        <a class="menu-item" id="navTraining" data-nav="training">实训课程</a>
+        <a class="menu-item" id="navCert" data-nav="cert">认证课程</a>
+        <a class="menu-item" id="navJobs" data-nav="jobs">实习就业</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div class="top-search" data-nav="courses">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#9AA3AF" stroke-width="1.8"/><path d="M12.8 12.8L17 17" stroke="#9AA3AF" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>搜索课程 / 讲师</span>
+      </div>
+      <button class="icon-btn" id="noticeBtn" title="通知">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z" stroke="#5A6472" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 21h4" stroke="#5A6472" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <i class="dot"></i>
+      </button>
+      <button class="avatar-btn" id="userBtn" title="个人中心">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="8" r="3.5" fill="#2F6BFF"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" fill="#2F6BFF"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 应用主体 ============ -->
+<main id="app">
+
+  <!-- ---------- 首页总览 ---------- -->
+  <section class="view" id="view-home">
+    <div class="home-hero">
+      <div class="home-hero-inner">
+        <div class="hh-copy">
+          <span class="hh-pill">学到底 · 学习总览</span>
+          <h1>欢迎回来，<span id="homeUserName">同学</span></h1>
+          <p>今天也来学一点新东西吧。继续未完成的课程，或探索一个新的技术方向。</p>
+          <div class="hh-btns">
+            <button class="btn btn-light" data-nav="courses">继续学习 →</button>
+            <button class="btn btn-ghost-light" data-nav="training">浏览实训项目 →</button>
+          </div>
+        </div>
+        <div class="hh-stats">
+          <div class="hh-stat"><b id="homeStatHours">128</b><span>累计学习小时</span></div>
+          <div class="hh-stat"><b id="homeStatLearning">3</b><span>在学课程</span></div>
+          <div class="hh-stat"><b>12</b><span>连续学习天数</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-wrap">
+      <div class="home-stat-strip" id="homeStatStrip"></div>
+
+      <div class="home-top-grid">
+        <div class="panel-card home-learning">
+          <div class="panel-head-row"><h3>我的学习</h3><a class="home-link" data-nav="profile">查看全部 →</a></div>
+          <div class="home-ln-nums" id="homeLearnNums"></div>
+          <div class="home-ln-label">继续学习</div>
+          <div id="homeLearnList"></div>
+        </div>
+        <div class="panel-card home-shortcuts">
+          <div class="panel-head-row"><h3>快捷入口</h3><span>一键直达常用功能</span></div>
+          <div class="home-sc-grid" id="homeShortcuts"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>为你推荐</h2><p>根据学习热度与评分精选，随时开始一门新课</p></div>
+        <a class="home-link" data-nav="courses">查看全部课程 →</a>
+      </div>
+      <div class="course-grid" id="homeRecGrid"></div>
+
+      <div class="home-bottom-grid">
+        <div class="panel-card">
+          <div class="panel-head-row"><h3>热门技术方向</h3><span>点击直达筛选结果</span></div>
+          <div class="home-dir-chips" id="homeDirChips"></div>
+          <div class="home-dir-note">覆盖 AI、大数据、云计算、前端开发、数据结构五大方向，共 <b id="homeDirCount">9</b> 门课程</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-head-row"><h3>平台公告</h3><span>最新动态</span></div>
+          <div class="home-news" id="homeNews"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 课程中心 ---------- -->
+  <section class="view" id="view-courses">
+    <div class="courses-hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>找到适合你的<span>好课程</span></h1>
+          <p>AI、大数据、云计算等前沿技术方向，名师授课，学以致用</p>
+        </div>
+        <div class="hero-search">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#9AA3AF" stroke-width="1.8"/><path d="M12.8 12.8L17 17" stroke="#9AA3AF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="heroSearch" type="text" placeholder="搜索课程名称或讲师姓名，如：人工智能 / 张明远" autocomplete="off">
+          <button id="heroSearchBtn" class="btn btn-primary">搜索</button>
+        </div>
+        <div class="hero-hot">
+          <span>热门搜索：</span>
+          <a data-kw="人工智能">人工智能</a>
+          <a data-kw="大数据">大数据</a>
+          <a data-kw="深度学习">深度学习</a>
+          <a data-kw="张明远">张明远</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="courses-layout">
+      <!-- 筛选侧栏 -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div class="filter-head">
+          <h3>筛选课程</h3>
+          <button class="reset-btn" id="resetFilter">重置</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>技术方向</h4>
+          <div class="filter-options" id="filterDirection">
+            <button class="fopt active" data-value="全部">全部</button>
+            <button class="fopt" data-value="AI">AI</button>
+            <button class="fopt" data-value="大数据">大数据</button>
+            <button class="fopt" data-value="云计算">云计算</button>
+            <button class="fopt" data-value="前端开发">前端开发</button>
+            <button class="fopt" data-value="数据结构">数据结构</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>难度等级</h4>
+          <div class="filter-options" id="filterLevel">
+            <button class="fopt active" data-value="全部">全部</button>
+            <button class="fopt" data-value="初级">初级</button>
+            <button class="fopt" data-value="中级">中级</button>
+            <button class="fopt" data-value="高级">高级</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>付费方式</h4>
+          <div class="filter-options" id="filterFree">
+            <button class="fopt active" data-value="全部">全部</button>
+            <button class="fopt" data-value="免费">免费</button>
+            <button class="fopt" data-value="付费">付费</button>
+          </div>
+        </div>
+
+        <div class="filter-tip">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="10" cy="10" r="8" stroke="#2F6BFF" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.2" stroke="#2F6BFF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>组合多个条件，快速定位目标课程</span>
+        </div>
+      </aside>
+
+      <!-- 课程主区 -->
+      <div class="courses-main">
+        <div class="result-toolbar">
+          <div class="result-title">
+            <h2>全部课程</h2>
+            <span id="resultCount">共 0 门课程</span>
+          </div>
+          <div class="sort-bar" id="sortBar">
+            <span class="sort-label">排序：</span>
+            <button class="sort-btn active" data-sort="new">最新上架</button>
+            <button class="sort-btn" data-sort="students">学习人数</button>
+            <button class="sort-btn" data-sort="rating">评分最高</button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <div class="course-grid" id="courseGrid"></div>
+
+        <div class="empty-state" id="coursesEmpty" style="display:none">
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#EEF2FF"/>
+            <rect x="38" y="46" width="44" height="34" rx="6" fill="#fff" stroke="#C7D2FE" stroke-width="2"/>
+            <path d="M48 58h24M48 66h16" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="82" cy="82" r="13" fill="#2F6BFF"/>
+            <path d="M77 82h10M82 77v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>没有找到相关课程</h3>
+          <p>试试调整筛选条件，或搜索其他关键词</p>
+          <button class="btn btn-primary" id="emptyReset">清空筛选条件</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 实训课程 ---------- -->
+  <section class="view" id="view-training">
+    <div class="prog-hero tr-hero">
+      <div class="prog-hero-inner">
+        <div class="prog-hero-copy">
+          <span class="prog-eyebrow">项目式实训 · PROJECT-BASED TRAINING</span>
+          <h1>在真实项目里，<span>把知识练成能力</span></h1>
+          <p>企业级真实项目 · 云端实验环境 · 导师全程批改，结课即收获一份可展示的作品集</p>
+          <div class="prog-hero-btns">
+            <button class="btn btn-light" id="trainScrollBtn">浏览实训项目 ↓</button>
+            <button class="btn btn-ghost-light" data-nav="cert">了解认证课程 →</button>
+          </div>
+        </div>
+        <div class="prog-hero-stats">
+          <div><b>24</b><span>企业级实战项目</span></div>
+          <div><b>12,800h</b><span>累计实操时长</span></div>
+          <div><b>3,600+</b><span>学员结业作品</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="section-head"><div><h2>为什么选择学到底实训</h2><p>不做纸上谈兵，每一步都要动手完成</p></div></div>
+      <div class="feat-grid" id="trainFeats"></div>
+
+      <div class="section-head"><div><h2>三阶段实训路径</h2><p>从单知识点小实验到企业级综合项目，循序渐进</p></div></div>
+      <div class="path-steps" id="trainPath"></div>
+
+      <div class="section-head" id="trainList"><div><h2>实训项目</h2><p>选择一个方向，开始你的第一个真实项目</p></div>
+        <span class="prog-count" id="trainCount">共 0 个项目</span></div>
+      <div class="prog-toolbar">
+        <div class="prog-filters">
+          <span class="pf-label">技术方向</span>
+          <button class="pf active" data-scope="train" data-key="dir" data-v="全部">全部</button>
+          <button class="pf" data-scope="train" data-key="dir" data-v="AI">AI</button>
+          <button class="pf" data-scope="train" data-key="dir" data-v="大数据">大数据</button>
+          <button class="pf" data-scope="train" data-key="dir" data-v="云计算">云计算</button>
+          <button class="pf" data-scope="train" data-key="dir" data-v="前端开发">前端开发</button>
+        </div>
+        <div class="prog-filters">
+          <span class="pf-label">难度</span>
+          <button class="pf active" data-scope="train" data-key="level" data-v="全部">全部</button>
+          <button class="pf" data-scope="train" data-key="level" data-v="初级">初级</button>
+          <button class="pf" data-scope="train" data-key="level" data-v="中级">中级</button>
+          <button class="pf" data-scope="train" data-key="level" data-v="高级">高级</button>
+        </div>
+        <div class="prog-search">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#9AA3AF" stroke-width="1.8"/><path d="M12.8 12.8L17 17" stroke="#9AA3AF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="trainSearch" type="text" placeholder="搜索实训项目 / 技术方向">
+        </div>
+      </div>
+      <div class="prog-grid" id="trainGrid"></div>
+      <div class="empty-state" id="trainEmpty" style="display:none">
+        <svg viewBox="0 0 120 120" width="120" height="120" fill="none"><circle cx="60" cy="60" r="46" fill="#EEF2FF"/><rect x="38" y="46" width="44" height="34" rx="6" fill="#fff" stroke="#C7D2FE" stroke-width="2"/><path d="M48 58h24M48 66h16" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>没有找到匹配的实训项目</h3>
+        <p>换个技术方向或关键词试试</p>
+        <button class="btn btn-primary" id="trainReset">清空筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 认证课程 ---------- -->
+  <section class="view" id="view-cert">
+    <div class="prog-hero cert-hero">
+      <div class="prog-hero-inner">
+        <div class="prog-hero-copy">
+          <span class="prog-eyebrow">职业认证 · PROFESSIONAL CERTIFICATION</span>
+          <h1>一张被认可的证书，<span>让能力有凭据</span></h1>
+          <p>权威机构联合认证 · 体系化考纲 · 全真模拟题库，通过后获得可查验的电子证书</p>
+          <div class="prog-hero-btns">
+            <button class="btn btn-light" id="certScrollBtn">浏览认证方向 ↓</button>
+            <button class="btn btn-ghost-light" data-nav="training">先去做实训 →</button>
+          </div>
+        </div>
+        <div class="prog-hero-stats">
+          <div><b>8</b><span>认证方向</span></div>
+          <div><b>12,600+</b><span>累计持证学员</span></div>
+          <div><b>500+</b><span>认可企业</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="section-head"><div><h2>学到底认证的含金量</h2><p>从考纲到证书，每个环节都为真实能力背书</p></div></div>
+      <div class="feat-grid" id="certFeats"></div>
+
+      <div class="section-head"><div><h2>四步拿到认证</h2><p>报名、备考、考试、领证，全程线上完成</p></div></div>
+      <div class="path-steps four" id="certPath"></div>
+
+      <div class="section-head" id="certList"><div><h2>认证方向</h2><p>按目标岗位选择认证，配套课程与模拟题库同步开放</p></div>
+        <span class="prog-count" id="certCount">共 0 项认证</span></div>
+      <div class="prog-toolbar">
+        <div class="prog-filters">
+          <span class="pf-label">认证级别</span>
+          <button class="pf active" data-scope="cert" data-key="level" data-v="全部">全部</button>
+          <button class="pf" data-scope="cert" data-key="level" data-v="初级">初级</button>
+          <button class="pf" data-scope="cert" data-key="level" data-v="中级">中级</button>
+          <button class="pf" data-scope="cert" data-key="level" data-v="高级">高级</button>
+        </div>
+        <div class="prog-filters">
+          <span class="pf-label">技术方向</span>
+          <button class="pf active" data-scope="cert" data-key="dir" data-v="全部">全部</button>
+          <button class="pf" data-scope="cert" data-key="dir" data-v="AI">AI</button>
+          <button class="pf" data-scope="cert" data-key="dir" data-v="大数据">大数据</button>
+          <button class="pf" data-scope="cert" data-key="dir" data-v="云计算">云计算</button>
+          <button class="pf" data-scope="cert" data-key="dir" data-v="前端开发">前端开发</button>
+        </div>
+        <div class="prog-search">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#9AA3AF" stroke-width="1.8"/><path d="M12.8 12.8L17 17" stroke="#9AA3AF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="certSearch" type="text" placeholder="搜索认证名称 / 发证机构">
+        </div>
+      </div>
+      <div class="prog-grid" id="certGrid"></div>
+      <div class="empty-state" id="certEmpty" style="display:none">
+        <svg viewBox="0 0 120 120" width="120" height="120" fill="none"><circle cx="60" cy="60" r="46" fill="#F0ECFF"/><rect x="38" y="46" width="44" height="34" rx="6" fill="#fff" stroke="#C7B8FF" stroke-width="2"/><path d="M48 58h24M48 66h16" stroke="#B9A5FC" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>没有找到匹配的认证</h3>
+        <p>换个级别或关键词试试</p>
+        <button class="btn btn-primary" id="certReset">清空筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 课程详情 ---------- -->
+  <section class="view" id="view-detail">
+    <div class="detail-page">
+      <div class="breadcrumb">
+        <a data-nav="courses">首页</a><span>/</span>
+        <a data-nav="courses">课程中心</a><span>/</span>
+        <b id="detailCrumbTitle">人工智能导论</b>
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-left">
+          <div class="course-banner" id="detailBanner">
+            <div class="banner-shade"></div>
+            <div class="banner-content">
+              <span class="banner-badge" id="detailDirection">人工智能</span>
+              <h1 id="detailTitle">人工智能导论</h1>
+              <p id="detailSubtitle">从零理解 AI 世界 · 建立完整知识框架</p>
+              <div class="banner-tags" id="detailTags"></div>
+            </div>
+          </div>
+
+          <div class="detail-tabs" id="detailTabs">
+            <button class="dtab active" data-tab="intro">课程简介</button>
+            <button class="dtab" data-tab="catalog">课程目录</button>
+            <button class="dtab" data-tab="teacher">讲师信息</button>
+            <button class="dtab" data-tab="review">评分评论</button>
+          </div>
+
+          <div class="detail-tab-content">
+            <!-- 简介 -->
+            <div class="tab-pane active" id="pane-intro">
+              <div class="panel-card">
+                <h3>课程简介</h3>
+                <p class="intro-text" id="introText"></p>
+                <div class="stat-row" id="detailStats"></div>
+              </div>
+              <div class="panel-card">
+                <h3>你将学到</h3>
+                <div class="learn-list" id="learnList"></div>
+              </div>
+            </div>
+            <!-- 目录 -->
+            <div class="tab-pane" id="pane-catalog">
+              <div class="panel-card">
+                <div class="panel-head-row">
+                  <h3>课程目录</h3>
+                  <span id="catalogCount">共 4 章 · 42 节</span>
+                </div>
+                <div id="catalogList"></div>
+              </div>
+            </div>
+            <!-- 讲师 -->
+            <div class="tab-pane" id="pane-teacher">
+              <div class="panel-card teacher-card" id="teacherCard"></div>
+            </div>
+            <!-- 评论 -->
+            <div class="tab-pane" id="pane-review">
+              <div class="panel-card">
+                <form class="review-form" id="reviewForm">
+                  <h4>发表你的评价</h4>
+                  <div class="rf-stars" id="rfStars"></div>
+                  <textarea id="rfContent" placeholder="分享你对这门课程的看法，评论将保存到本地数据库…" maxlength="1000"></textarea>
+                  <div class="rf-foot">
+                    <span class="rf-hint">评论区公开可见 · 每条评论都会记入本地 MySQL</span>
+                    <button type="submit" class="rf-submit" id="rfSubmit">发表评论</button>
+                  </div>
+                </form>
+                <div class="review-summary" id="reviewSummary"></div>
+                <div class="review-list" id="reviewList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-right">
+          <div class="buy-card">
+            <div class="price-row" id="priceRow"></div>
+            <button class="btn btn-primary btn-block" id="startLearnBtn">开始学习</button>
+            <button class="btn btn-ghost btn-block" id="favBtn">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M10 3l2.1 4.3 4.7.7-3.4 3.3.8 4.7L10 13.9l-4.2 2.1.8-4.7L3.2 8l4.7-.7L10 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>收藏课程</span>
+            </button>
+            <button class="btn btn-ghost btn-block" id="subBtn" style="margin-top:8px">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M4 6h12M4 10h12M4 14h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="14" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>订阅课程</span>
+            </button>
+            <div class="progress-box" id="progressBox">
+              <div class="progress-head"><span>学习进度</span><b id="progressPct">0%</b></div>
+              <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+              <p id="progressText">还未开始学习</p>
+            </div>
+            <div class="buy-meta" id="buyMeta"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- AI 学习助手 ---------- -->
+  <section class="view" id="view-ai">
+    <div class="page-wrap">
+      <div class="page-head"><div><h1>AI 学习助手</h1><p>你的专属智能导师，随时为你答疑解惑</p></div></div>
+      <div class="ai-layout">
+        <aside class="ai-side">
+          <button class="ai-new" id="aiNew">+ 新建对话</button>
+          <div class="ai-history" id="aiHistory">
+            <div class="ai-hist-empty">正在加载历史对话…</div>
+          </div>
+        </aside>
+        <div class="ai-main">
+          <div class="ai-messages" id="aiMessages">
+            <div class="ai-msg bot">
+              <div class="ai-avatar">AI</div>
+              <div class="ai-bubble">你好，我是学到底 AI 学习助手 👋<br>我可以帮你解答课程问题、制定学习计划、讲解知识点。有什么想了解的吗？</div>
+            </div>
+          </div>
+          <div class="ai-quick" id="aiQuick">
+            <button>解释一个概念</button><button>帮我制定学习计划</button><button>出几道练习题</button>
+            <label class="ai-web" title="开启后先联网检索实时资料，再交给本地模型回答">
+              <input type="checkbox" id="aiWebSearch" checked> 联网搜索
+            </label>
+          </div>
+          <div class="ai-input-row">
+            <input id="aiInput" type="text" placeholder="输入你的问题，例如：什么是梯度下降？">
+            <button class="btn btn-primary" id="aiSend">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 学习报告 ---------- -->
+  <section class="view" id="view-report">
+    <div class="page-wrap">
+      <div class="page-head"><div><h1>学习报告</h1><p>数据记录成长，看看你的学习成果</p></div>
+        <button class="btn btn-outline" id="exportReport">导出报告</button>
+      </div>
+      <div class="report-stats" id="reportStats"></div>
+      <div class="report-grid">
+        <div class="panel-card">
+          <h3>近 7 天学习时长</h3>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="panel-card">
+          <h3>知识领域分布</h3>
+          <div class="donut-wrap">
+            <div class="donut" id="donutChart"></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-head-row"><h3>近期学习记录</h3><span>累计 128 小时</span></div>
+        <div class="record-list" id="recordList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 职位列表 ---------- -->
+  <section class="view" id="view-jobs">
+    <div class="page-wrap">
+      <div class="page-head"><div><h1>实习就业</h1><p>优质企业岗位，助力职业起步</p></div></div>
+      <div class="job-search-row">
+        <input id="jobSearch" type="text" placeholder="搜索职位名称或公司">
+        <button class="btn btn-primary" id="jobSearchBtn">搜索</button>
+      </div>
+      <div class="job-filters" id="jobFilters">
+        <button class="jf active" data-v="全部">全部</button>
+        <button class="jf" data-v="AI算法">AI算法</button>
+        <button class="jf" data-v="大数据">大数据</button>
+        <button class="jf" data-v="前端开发">前端开发</button>
+        <button class="jf" data-v="云计算">云计算</button>
+      </div>
+      <div class="job-list" id="jobList"></div>
+    </div>
+  </section>
+
+  <!-- ---------- 职位详情 ---------- -->
+  <section class="view" id="view-jobdetail">
+    <div class="page-wrap">
+      <div class="breadcrumb"><a data-nav="jobs">实习就业</a><span>/</span><b id="jobCrumb">职位详情</b></div>
+      <div class="panel-card" id="jobDetailCard"></div>
+    </div>
+  </section>
+
+  <!-- ---------- 后台管理 ---------- -->
+  <section class="view" id="view-admin">
+    <div class="admin-layout">
+      <aside class="admin-side">
+        <div class="admin-brand">
+          <span class="admin-logo">学</span>
+          <div><b>学到底</b><small>管理后台</small></div>
+        </div>
+        <nav class="admin-menu" id="adminMenu">
+          <button class="am-item active" data-mod="dashboard">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            数据概览</button>
+          <button class="am-item" data-mod="courses">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="2.5" y="3" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 7h8M6 10h8M6 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            课程管理</button>
+          <button class="am-item" data-mod="teachers">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 17c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            讲师管理</button>
+          <button class="am-item" data-mod="orders">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 7h8M6 10h8M6 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            订单管理</button>
+          <button class="am-item" data-mod="users">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 17c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 5.5a3 3 0 0 1 0 5M15 12.5c1.8.6 3 2.2 3 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            用户管理</button>
+        </nav>
+        <div class="admin-side-foot"><button id="backToSite">← 返回前台</button></div>
+      </aside>
+
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <h1 id="adminPageTitle">数据概览</h1>
+          <div class="admin-top-right">
+            <button class="icon-btn" title="通知"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z" stroke="#5A6472" stroke-width="1.7" stroke-linejoin="round"/></svg><i class="dot"></i></button>
+            <div class="admin-avatar">管</div>
+          </div>
+        </div>
+        <div class="admin-content" id="adminContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 登录 / 注册 ---------- -->
+  <section class="view active" id="view-auth">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <div class="auth-visual-inner">
+          <div class="auth-brand"><span class="brand-logo">
+            <svg viewBox="0 0 32 32" width="34" height="34" fill="none"><rect x="2" y="4" width="28" height="24" rx="7" fill="#fff"/><path d="M9 12.5l7-4 7 4-7 4-7-4z" fill="#2F6BFF"/><path d="M12 14.8v4.2c0 1.2 3.2 2.2 4 2.2s4-1 4-2.2v-4.2" stroke="#2F6BFF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span><b>学到底</b></div>
+          <h2>让学习，更有方向</h2>
+          <p>AI 智能赋能 · 名师精品课程 · 学练考一体化</p>
+          <div class="auth-visual-feats">
+            <span>✓ 前沿技术课程体系</span><span>✓ 个性化学习路径</span><span>✓ 就业闭环服务</span>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-side">
+        <div class="auth-box">
+          <div class="auth-db-note" id="authDbNote">
+            <span class="auth-db-dot"></span>
+            <span>注册与登录信息保存在数据库</span>
+            <b id="authDbState">连接中…</b>
+          </div>
+          <div class="auth-tabs" id="authTabs">
+            <button class="atab active" data-auth="login">登录</button>
+            <button class="atab" data-auth="register">注册</button>
+          </div>
+
+          <!-- 登录 -->
+          <div class="auth-pane active" id="auth-login">
+            <h2>欢迎回来</h2>
+            <p class="auth-sub">登录账号，继续你的学习之旅</p>
+            <form id="loginForm" novalidate>
+              <label>用户名</label>
+              <input type="text" id="loginAccount" placeholder="请输入注册用户名" autocomplete="username">
+              <div class="err-tip" id="loginAccountErr"></div>
+              <label>密码</label>
+              <input type="password" id="loginPwd" placeholder="请输入密码" autocomplete="current-password">
+              <div class="err-tip" id="loginPwdErr"></div>
+              <div class="auth-row">
+                <label class="chk"><input type="checkbox" id="remember" checked> 记住我</label>
+                <a id="toFindPwd">忘记密码？</a>
+              </div>
+              <div class="err-tip" id="loginFormErr"></div>
+              <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">登录</button>
+            </form>
+            <div class="auth-alt">
+              <span>其他登录方式</span>
+              <button id="toCodeLogin">验证码登录</button>
+            </div>
+          </div>
+
+          <!-- 注册 -->
+          <div class="auth-pane" id="auth-register">
+            <h2>创建账号</h2>
+            <p class="auth-sub">设置用户名和密码，加入学到底</p>
+            <form id="registerForm" novalidate>
+              <label>用户名</label>
+              <input type="text" id="regUser" placeholder="请输入用户名（2-20 位）" autocomplete="username">
+              <div class="user-hint" id="regUserHint"></div>
+              <label>密码</label>
+              <input type="password" id="regPwd" placeholder="请设置 6-20 位密码" autocomplete="new-password">
+              <div class="err-tip" id="regPwdErr"></div>
+              <label>确认密码</label>
+              <input type="password" id="regPwd2" placeholder="请再次输入密码" autocomplete="new-password">
+              <div class="user-hint" id="regPwd2Hint"></div>
+              <label class="chk"><input type="checkbox" id="agree" checked> 我已阅读并同意 <a>《用户协议》</a> 和 <a>《隐私政策》</a></label>
+              <div class="err-tip" id="regFormErr"></div>
+              <button type="submit" class="btn btn-primary btn-block reg-submit" id="regSubmit">注册</button>
+            </form>
+          </div>
+
+          <!-- 验证码登录 -->
+          <div class="auth-pane" id="auth-code">
+            <h2>验证码登录</h2>
+            <p class="auth-sub">无需密码，一键安全登录</p>
+            <p class="auth-demo-tip">短信验证服务暂未开通，请使用上方「登录 / 注册」进入平台</p>
+            <form id="codeForm" novalidate>
+              <label>手机号</label>
+              <input type="text" id="codePhone" placeholder="请输入手机号">
+              <div class="err-tip" id="codePhoneErr"></div>
+              <label>验证码</label>
+              <div class="code-row"><input type="text" id="codeCode" placeholder="请输入 6 位验证码"><button type="button" class="code-btn" id="codeLoginBtn">获取验证码</button></div>
+              <div class="err-tip" id="codeCodeErr"></div>
+              <button type="submit" class="btn btn-primary btn-block">登录</button>
+            </form>
+            <div class="auth-alt"><button id="backToLogin">← 返回密码登录</button></div>
+          </div>
+
+          <!-- 找回密码 -->
+          <div class="auth-pane" id="auth-find">
+            <h2>找回密码</h2>
+            <p class="auth-sub">通过手机号验证重置密码</p>
+            <p class="auth-demo-tip">短信验证服务暂未开通，如需协助请联系平台管理员</p>
+            <form id="findForm" novalidate>
+              <label>手机号</label>
+              <input type="text" id="findPhone" placeholder="请输入注册手机号">
+              <div class="err-tip" id="findPhoneErr"></div>
+              <label>验证码</label>
+              <div class="code-row"><input type="text" id="findCode" placeholder="请输入验证码"><button type="button" class="code-btn" id="findCodeBtn">获取验证码</button></div>
+              <div class="err-tip" id="findCodeErr"></div>
+              <label>新密码</label>
+              <input type="password" id="findPwd" placeholder="请输入新密码">
+              <div class="err-tip" id="findPwdErr"></div>
+              <button type="submit" class="btn btn-primary btn-block">确认重置</button>
+            </form>
+            <div class="auth-alt"><button id="findBackToLogin">← 返回登录</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 个人中心 ---------- -->
+  <section class="view" id="view-profile">
+    <div class="profile-wrap">
+      <div class="profile-layout">
+        <aside class="profile-side">
+          <div class="profile-user">
+            <div class="profile-avatar" id="profileAvatar">王</div>
+            <div class="profile-user-info">
+              <b id="profileUserName">王小明</b>
+              <span id="profileUserTag">VIP 学员 · Lv.4</span>
+            </div>
+          </div>
+          <nav class="profile-menu" id="profileMenu">
+            <button class="pm-item active" data-pmod="info">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M4 17c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>个人资料</span></button>
+            <button class="pm-item" data-pmod="history">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>历史学习</span></button>
+            <button class="pm-item" data-pmod="favorites">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M10 3l2.1 4.3 4.7.7-3.4 3.3.8 4.7L10 13.9l-4.2 2.1.8-4.7L3.2 8l4.7-.7L10 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>我的收藏</span><i class="pm-count" id="pmFavCount">0</i></button>
+            <button class="pm-item" data-pmod="subscriptions">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M4 6h12M4 10h12M4 14h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>我的订阅</span><i class="pm-count" id="pmSubCount">0</i></button>
+            <button class="pm-item" data-pmod="orders">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>我的订单</span><i class="pm-count" id="pmOrderCount">0</i></button>
+            <button class="pm-item" data-pmod="applications">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="2.5" y="5.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 5.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 13 4v1.5M2.5 10h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>我的申请</span><i class="pm-count" id="pmAppCount">0</i></button>
+            <button class="pm-item" data-pmod="resumes">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M6 2.5h6l3 3V17H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.5v3h3M8.5 10h4M8.5 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>简历投递</span><i class="pm-count" id="pmResumeCount">0</i></button>
+            <button class="pm-item" data-pmod="videos">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="2.5" y="4" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 8l4-2v8l-4-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>我的视频</span><i class="pm-count" id="pmVideoCount">0</i></button>
+            <button class="pm-item" data-pmod="password">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.8 8.5V6a3.2 3.2 0 0 1 6.4 0v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13" r="1.2" fill="currentColor"/></svg>
+              <span>修改密码</span></button>
+          </nav>
+          <div class="profile-side-foot">
+            <button id="profileLogout">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M13 6l4 4-4 4M17 10H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              退出登录</button>
+          </div>
+        </aside>
+
+        <div class="profile-main">
+          <div class="profile-topbar">
+            <div><h1 id="profileTitle">个人资料</h1><p id="profileSubtitle">管理你的账号信息与学习数据</p></div>
+            <button class="btn btn-outline btn-sm" data-nav="courses">返回课程中心</button>
+          </div>
+          <div class="profile-content" id="profileContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 实训 / 认证 详情弹窗 -->
+<div class="modal-mask" id="infoModal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><span class="modal-kicker" id="modalKicker"></span><h2 id="modalTitle"></h2></div>
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div id="toast" class="toast"></div>
+
+<!-- 云服务 SDK（@dev 版 IIFE，本地托管，避免运行时依赖外部 CDN） -->
+<script src="cloud-adapter.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
